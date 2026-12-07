@@ -1,20 +1,57 @@
-import { contact, siteContent, urls } from '../content'
+import { contactCopy, profile, profileLinks } from '../content'
+import { siteConfig, usableEmail, usableLink } from '../site-config'
+import { ArrowIcon } from './Icons'
 
 export function Contact() {
-  return <section className="contact-v2" id="contact" aria-labelledby="contact-title">
-    <div className="container">
-      <p className="contact-v2-eyebrow">07 / LET’S CONNECT</p>
-      <h2 id="contact-title">{contact.heading}</h2>
-      <div className="contact-v2-main">
-        <div><h3>{contact.supportingLine}</h3><p>{contact.text}</p></div>
-        <div className="contact-v2-email"><strong>Email</strong><span>Professional address pending confirmation</span></div>
+  const email = usableEmail(siteConfig.email)
+  const upwork = usableLink(siteConfig.upworkUrl)
+  const cv = usableLink(siteConfig.cvUrl)
+  const links: { label: string; href: string; external?: boolean; download?: boolean }[] = [
+    { label: 'LinkedIn', href: profileLinks.linkedIn, external: true },
+    { label: 'GitHub', href: profileLinks.github, external: true },
+  ]
+  if (email) links.unshift({ label: 'Email', href: `mailto:${email}` })
+  if (upwork) links.push({ label: 'Upwork', href: upwork, external: true })
+  if (cv) links.push({ label: 'Download CV', href: cv, download: cv.startsWith('/') })
+
+  return (
+    <section className="section contact" id="contact" aria-labelledby="contact-title">
+      <div className="container">
+        <div className="contact-frame">
+          <div className="contact-panel">
+            <p className="kicker">Contact</p>
+            <h2 id="contact-title">
+              {contactCopy.heading.replace('solid engineering.', '')}
+              <span className="gradient-text">solid engineering.</span>
+            </h2>
+            <p className="contact-support">{contactCopy.supportingLine}</p>
+            <p className="contact-copy">{contactCopy.text}</p>
+            {email ? (
+              <a className="btn btn-primary contact-cta" href={`mailto:${email}`}>
+                Start a Conversation
+                <ArrowIcon />
+              </a>
+            ) : null}
+            <ul className="contact-links">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...(link.download ? { download: true } : {})}>
+                    {link.label}
+                    {link.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="footer-bar">
+              <p>
+                <strong>{profile.name}</strong>
+                <span>{profile.footerNote}</span>
+              </p>
+              <a href="#top">Back to top</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="contact-v2-destinations">
-        <div className="contact-v2-identity"><strong>{siteContent.name}</strong><span>{siteContent.title}</span></div>
-        <div><a href={urls.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><small>PROFESSIONAL PROFILE</small></div>
-        <div><a href={urls.githubProfile} target="_blank" rel="noopener noreferrer">GitHub ↗</a><small>CODE & PROJECTS</small></div>
-        <div><span>Résumé</span><small>FILE PENDING</small></div>
-      </div>
-    </div>
-  </section>
+    </section>
+  )
 }

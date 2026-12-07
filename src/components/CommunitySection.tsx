@@ -1,14 +1,24 @@
-import { communityAchievement, communityWork } from '../content'
+import { community } from '../content'
+import { SectionHeading } from './SectionHeading'
 
 export function CommunitySection() {
-  return <section className="m3-section community-section" aria-labelledby="community-title">
-    <div className="container">
-      <p className="m3-eyebrow">04 / LEADERSHIP & COMMUNITY</p>
-      <div className="m3-split">
-        <div className="m3-intro"><h2 id="community-title">Engineering is<br />a team effort.</h2><p>Mentoring, community, and shared learning.</p></div>
-        <div className="community-list">{communityWork.map(entry => <article className="community-row" key={entry.id}><time>{entry.period}</time><h3>{entry.title}</h3><p className="community-org">{entry.organization}</p>{entry.description && <p className="community-description">{entry.description}</p>}</article>)}</div>
+  return (
+    <section className="section" id="community" aria-labelledby="community-title">
+      <div className="container">
+        <SectionHeading index="05" label="Community" titleId="community-title" lede="Mentoring, community, and shared learning.">
+          Engineering is a <span className="gradient-text">team effort.</span>
+        </SectionHeading>
+        <ul className="badge-grid">
+          {community.map((item) => (
+            <li className="badge" key={item.id}>
+              <h3>{item.title}</h3>
+              {item.organization ? <p className="badge-org">{item.organization}</p> : null}
+              {item.detail ? <p>{item.detail}</p> : null}
+              {item.period ? <p className="kicker">{item.period}</p> : null}
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="community-achievement"><p>ACHIEVEMENT<br />{communityAchievement.period}</p><h3>{communityAchievement.title}</h3></div>
-    </div>
-  </section>
+    </section>
+  )
 }

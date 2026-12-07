@@ -1,30 +1,166 @@
-import { useState } from 'react'
-import { additionalWork, expertiseEvidence, featuredWork, type ExpertiseId } from '../content'
-import { ProjectCard } from './ProjectCard'
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { explorations, graduationProject, projectFilters, projects, type CaseStudy, type ProjectFilter } from '../content'
+import { siteConfig, usableLink } from '../site-config'
+import { AbstractVisual } from './AbstractVisual'
+import { ArrowIcon } from './Icons'
+import { CaseStudyDialog } from './CaseStudyDialog'
+import { SectionHeading } from './SectionHeading'
 
-export function Projects({ selectedExpertise }: { selectedExpertise: ExpertiseId | null }) {
-  const [selectedProject, setSelectedProject] = useState(featuredWork[0].id)
-  const relatedIds = selectedExpertise ? expertiseEvidence[selectedExpertise].projectIds : []
-  const spotlight = featuredWork.find(project => project.id === selectedProject) ?? featuredWork[0]
-  return <section className="content-section projects-section" id="projects" aria-labelledby="projects-title">
-    <div className="container">
-      <div className="work-intro"><div><p className="work-eyebrow">01 / SELECTED WORK</p><h2 id="projects-title">Intelligence,<br /><span>put to work.</span></h2></div><div><p>A closer look at the problems, the systems, and the decisions behind the work.</p><span>FEATURED PROJECTS / 01—04</span></div></div>
-      <nav className="project-index" aria-label="Explore featured projects">
-        {featuredWork.map(project => <button key={project.id} type="button" aria-pressed={selectedProject === project.id} onClick={() => setSelectedProject(project.id)} className={selectedProject === project.id ? 'is-selected' : undefined}>
-          <span>{project.number}</span><strong>{project.title}</strong><span aria-hidden="true">↗</span>
-        </button>)}
-      </nav>
-      <div className="project-spotlight" data-project-number={spotlight.number} aria-live="polite">
-        <div className="project-spotlight-number" aria-hidden="true">{spotlight.number}</div>
-        <div className="project-spotlight-copy">
-          <p>{spotlight.category} / {spotlight.status ?? 'Featured project'}</p>
-          <h3>{spotlight.title}</h3>
-          <span>{spotlight.problem}</span>
-          <a href={`#project-${spotlight.id}`}>Explore the engineering contribution <span aria-hidden="true">↗</span></a>
+const filterIds: Record<ProjectFilter, string> = {
+  All: 'filter-all',
+  'AI/RAG': 'filter-ai',
+  Backend: 'filter-backend',
+  Data: 'filter-data',
+}
+
+export function Projects({ area, onArea }: { area: ProjectFilter; onArea: (area: ProjectFilter) => void }) {
+  const [openId, setOpenId] = useState<string | null>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
+  const catalog = [...projects, ...explorations]
+  const visible = area === 'All' ? catalog : catalog.filter((project) => project.area === area)
+  const graduation = withConfiguredLinks(graduationProject)
+  const openStudy = openId === graduation.id ? graduation : catalog.find((project) => project.id === openId)
+
+  function open(id: string, source: HTMLElement) {
+    openerRef.current = source
+    setOpenId(id)
+  }
+
+  function close() {
+    setOpenId(null)
+    openerRef.current?.focus()
+  }
+
+  function onFilterKey(event: KeyboardEvent<HTMLButtonElement>, filter: ProjectFilter) {
+    const index = projectFilters.indexOf(filter)
+    let next = index
+    if (event.key === 'ArrowRight') next = (index + 1) % projectFilters.length
+    else if (event.key === 'ArrowLeft') next = (index - 1 + projectFilters.length) % projectFilters.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = projectFilters.length - 1
+    else return
+    event.preventDefault()
+    const value = projectFilters[next]
+    onArea(value)
+    document.getElementById(filterIds[value])?.focus()
+  }
+
+  const visuals = siteConfig.graduationVisuals.map((src) => usableLink(src)).filter((src) => src.length > 0)
+
+  return (
+    <section className="section" id="projects" aria-labelledby="projects-title">
+      <div className="container">
+        <SectionHeading index="03" label="Projects" titleId="projects-title" lede="A closer look at the problems, the systems, and the decisions behind the work.">
+          Intelligence, <span className="gradient-text">put to work.</span>
+        </SectionHeading>
+
+        <article className="featured">
+          <div className="featured-copy">
+            <p className="kicker">{graduation.kicker}</p>
+            <h3>{graduation.title}</h3>
+            <p>{graduation.summary}</p>
+            {graduation.technologies.length > 0 ? (
+              <ul className="tags">
+                {graduation.technologies.map((technology) => (
+                  <li key={technology}>{technology}</li>
+                ))}
+              </ul>
+            ) : null}
+            {graduation.metrics.length > 0 ? (
+              <dl className="metrics">
+                {graduation.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <dt>{metric.label}</dt>
+                    <dd>{metric.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            <div className="featured-actions">
+              <button type="button" className="btn btn-primary" onClick={(event) => open(graduation.id, event.currentTarget)}>
+                Case study
+                <ArrowIcon />
+              </button>
+              {graduation.links.map((link) => (
+                <a key={link.href} className="btn btn-secondary" href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          {visuals.length > 0 ? (
+            <div className="signal-visual signal-gallery">
+              {visuals.map((src) => (
+                <img key={src} src={src} alt="Visual from Explainable Deep Learning for Breast Mass Analysis" />
+              ))}
+            </div>
+          ) : (
+            <AbstractVisual variant="field" prefix="grad" />
+          )}
+        </article>
+
+        <div className="filters" role="tablist" aria-label="Filter projects">
+          {projectFilters.map((filter) => (
+            <button
+              key={filter}
+              id={filterIds[filter]}
+              type="button"
+              role="tab"
+              aria-selected={area === filter}
+              aria-controls="project-grid"
+              tabIndex={area === filter ? 0 : -1}
+              onClick={() => onArea(filter)}
+              onKeyDown={(event) => onFilterKey(event, filter)}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        <div className="work-grid" id="project-grid" role="tabpanel" aria-labelledby={filterIds[area]} key={area}>
+          {visible.map((project) => (
+            <article className="work-card" key={project.id} id={`project-${project.id}`}>
+              <p className="kicker">
+                {project.kicker}
+                {project.status ? ` · ${project.status}` : ''}
+              </p>
+              <h3>{project.title}</h3>
+              <p className="summary">{project.summary}</p>
+              <div className="card-foot">
+                {project.technologies.length > 0 ? (
+                  <ul className="tags">
+                    {project.technologies.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                <div className="card-actions">
+                  <button type="button" className="link-btn" onClick={(event) => open(project.id, event.currentTarget)}>
+                    Case study
+                    <ArrowIcon />
+                  </button>
+                  {project.links.map((link) => (
+                    <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-      <div className="featured-grid">{featuredWork.map(project => <ProjectCard key={project.id} project={project} selected={selectedProject === project.id} related={relatedIds.includes(project.id)} />)}</div>
-      <div className="additional-work"><p className="work-eyebrow">ADDITIONAL WORK / SELECTED EXPLORATIONS</p><h3>Small experiments. Broader perspective.</h3><div className="additional-grid">{additionalWork.map(project => <article className={`additional-card${project.illustration ? ' additional-card-illustrated' : ''}`} key={project.id}>{project.illustration && <figure className="additional-visual"><img src={project.illustration.src} alt={project.illustration.alt} width="1672" height="940" loading="lazy" decoding="async" /><figcaption>{project.illustration.caption}</figcaption></figure>}<div className="additional-card-copy"><p>{project.category}</p><h4>{project.title}</h4><span>{project.description}</span>{project.link && <a href={project.link.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title}: ${project.link.label} (opens in a new tab)`}>{project.link.label} ↗</a>}</div></article>)}</div></div>
-    </div>
-  </section>
+      {openStudy ? <CaseStudyDialog study={openStudy} onClose={close} /> : null}
+    </section>
+  )
+}
+
+function withConfiguredLinks(study: CaseStudy): CaseStudy {
+  const links = [
+    usableLink(siteConfig.graduationRepository) ? { label: 'GitHub', href: usableLink(siteConfig.graduationRepository) } : null,
+    usableLink(siteConfig.graduationDemo) ? { label: 'Demo', href: usableLink(siteConfig.graduationDemo) } : null,
+  ].filter((link): link is { label: string; href: string } => link !== null)
+  return { ...study, links }
 }
