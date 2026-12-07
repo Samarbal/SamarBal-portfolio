@@ -24,7 +24,7 @@ export function About({ onSelectArea }: { onSelectArea: (area: WorkArea) => void
               src={profile.portrait.src}
               alt={profile.portrait.alt}
               width="800"
-              height="1000"
+              height="1067"
               loading="lazy"
               decoding="async"
               onError={() => setPhotoOk(false)}

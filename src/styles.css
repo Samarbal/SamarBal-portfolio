@@ -294,7 +294,7 @@ a { text-decoration: none; }
 }
 .portrait-frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 1px solid transparent;
   border-radius: 24px;
@@ -303,7 +303,7 @@ a { text-decoration: none; }
     linear-gradient(160deg, #fb7185, #c4b5fd 55%, rgba(196, 181, 253, 0.2)) border-box;
   box-shadow: var(--shadow);
 }
-.portrait-frame img, .portrait-fallback { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: cover; object-position: center 18%; border-radius: 23px; }
+.portrait-frame img, .portrait-fallback { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: cover; object-position: center top; border-radius: 23px; }
 .portrait-fallback {
   display: grid;
   place-items: center;
