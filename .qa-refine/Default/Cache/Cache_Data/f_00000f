@@ -1,0 +1,307 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/ConceptPreview.tsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=97a03a55"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+const previewCopy = {
+  assistant: { label: "KNOWLEDGE SYSTEM", title: "One place for useful answers.", description: "Documents become searchable context for a configurable assistant." },
+  recommender: { label: "RECOMMENDATION SYSTEM", title: "Start with what you need.", description: "A natural-language request guides a device shortlist." },
+  analyzer: { label: "DEVELOPER TOOL", title: "Make the work visible.", description: "Repository evidence becomes a clearer portfolio view." }
+};
+export function ConceptPreview({ kind, number }) {
+  const copy = previewCopy[kind];
+  return /* @__PURE__ */ jsxDEV("figure", { className: `concept-wrap concept-${kind}`, children: [
+    /* @__PURE__ */ jsxDEV("div", { className: "concept-window", role: "img", "aria-label": `${copy.title} Conceptual illustration, not a product screenshot.`, children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "concept-visual-top", children: [
+        /* @__PURE__ */ jsxDEV("span", { children: copy.label }, void 0, false, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 17,
+          columnNumber: 45
+        }, this),
+        /* @__PURE__ */ jsxDEV("span", { children: [
+          "FIG. ",
+          number
+        ] }, void 0, true, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 17,
+          columnNumber: 70
+        }, this)
+      ] }, void 0, true, {
+        fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+        lineNumber: 17,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "concept-visual-main", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "concept-visual-copy", children: [
+          /* @__PURE__ */ jsxDEV("p", { children: copy.title }, void 0, false, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 19,
+            columnNumber: 48
+          }, this),
+          /* @__PURE__ */ jsxDEV("span", { children: copy.description }, void 0, false, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 19,
+            columnNumber: 67
+          }, this)
+        ] }, void 0, true, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 19,
+          columnNumber: 11
+        }, this),
+        kind === "assistant" && /* @__PURE__ */ jsxDEV("div", { className: "concept-diagram concept-assistant-diagram", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsxDEV("div", { children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "01 / SOURCE" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 119
+            }, this),
+            /* @__PURE__ */ jsxDEV("strong", { children: "Knowledge" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 145
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "Guides · notes · documents" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 171
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 20,
+            columnNumber: 114
+          }, this),
+          /* @__PURE__ */ jsxDEV("i", { children: "→" }, void 0, false, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 20,
+            columnNumber: 216
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "02 / RETRIEVAL" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 229
+            }, this),
+            /* @__PURE__ */ jsxDEV("strong", { children: "Relevant context" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 258
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "Grounded information" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 291
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 20,
+            columnNumber: 224
+          }, this),
+          /* @__PURE__ */ jsxDEV("i", { children: "→" }, void 0, false, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 20,
+            columnNumber: 330
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "03 / RESPONSE" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 343
+            }, this),
+            /* @__PURE__ */ jsxDEV("strong", { children: "Useful answer" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 371
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "For the right question" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 20,
+              columnNumber: 401
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 20,
+            columnNumber: 338
+          }, this)
+        ] }, void 0, true, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 20,
+          columnNumber: 36
+        }, this),
+        kind === "recommender" && /* @__PURE__ */ jsxDEV("div", { className: "concept-diagram concept-recommender-diagram", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "concept-query", children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "WHAT YOU NEED" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 149
+            }, this),
+            /* @__PURE__ */ jsxDEV("strong", { children: "“A laptop for coding, study, and travel.”" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 177
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 21,
+            columnNumber: 118
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "concept-match", children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "CONSIDER" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 272
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "Budget" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 295
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "Usage" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 314
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "Portability" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 332
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 21,
+            columnNumber: 241
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "concept-result", children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "MATCHED OPTIONS" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 394
+            }, this),
+            /* @__PURE__ */ jsxDEV("strong", { children: "Compare devices by fit" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 21,
+              columnNumber: 424
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 21,
+            columnNumber: 362
+          }, this)
+        ] }, void 0, true, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 21,
+          columnNumber: 38
+        }, this),
+        kind === "analyzer" && /* @__PURE__ */ jsxDEV("div", { className: "concept-diagram concept-analyzer-diagram", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsxDEV("div", { children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "GITHUB PROFILE" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 22,
+              columnNumber: 117
+            }, this),
+            /* @__PURE__ */ jsxDEV("strong", { children: "Repositories" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 22,
+              columnNumber: 146
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "Code · languages · activity" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 22,
+              columnNumber: 175
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 22,
+            columnNumber: 112
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "concept-analysis-line" }, void 0, false, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 22,
+            columnNumber: 221
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { children: [
+            /* @__PURE__ */ jsxDEV("small", { children: "ANALYSIS" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 22,
+              columnNumber: 267
+            }, this),
+            /* @__PURE__ */ jsxDEV("strong", { children: "Evidence-linked view" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 22,
+              columnNumber: 290
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { children: "Insights require review" }, void 0, false, {
+              fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+              lineNumber: 22,
+              columnNumber: 327
+            }, this)
+          ] }, void 0, true, {
+            fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+            lineNumber: 22,
+            columnNumber: 262
+          }, this)
+        ] }, void 0, true, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 22,
+          columnNumber: 35
+        }, this)
+      ] }, void 0, true, {
+        fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+        lineNumber: 18,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "concept-visual-bottom", children: [
+        /* @__PURE__ */ jsxDEV("span", { children: "CONCEPT STUDY" }, void 0, false, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 24,
+          columnNumber: 48
+        }, this),
+        /* @__PURE__ */ jsxDEV("span", { children: "NOT A VERIFIED SCREENSHOT" }, void 0, false, {
+          fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+          lineNumber: 24,
+          columnNumber: 74
+        }, this)
+      ] }, void 0, true, {
+        fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+        lineNumber: 24,
+        columnNumber: 9
+      }, this)
+    ] }, void 0, true, {
+      fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+      lineNumber: 16,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("figcaption", { children: "Conceptual illustration · Sample content · Not an application screenshot" }, void 0, false, {
+      fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+      lineNumber: 26,
+      columnNumber: 7
+    }, this)
+  ] }, void 0, true, {
+    fileName: "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx",
+    lineNumber: 15,
+    columnNumber: 5
+  }, this);
+}
+_c = ConceptPreview;
+var _c;
+$RefreshReg$(_c, "ConceptPreview");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) {
+  return RefreshRuntime.register(type, "D:/AI  Agent/SamarBal-portfolio/src/components/ConceptPreview.tsx " + id);
+}
+function $RefreshSig$() {
+  return RefreshRuntime.createSignatureFunctionForTransform();
+}
+
+//# sourceMappingURL=data:application/json;base64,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LGlCQUFzQztBQUFBLFVBQUcsdUJBQUMsU0FBSTtBQUFBLG1DQUFDLFdBQU0sd0JBQVA7QUFBQTtBQUFBO0FBQUE7QUFBQSxtQkFBZTtBQUFBLFlBQVEsdUJBQUMsWUFBTyxvQ0FBUjtBQUFBO0FBQUE7QUFBQTtBQUFBLG1CQUE0QjtBQUFBLFlBQVMsdUJBQUMsVUFBSyx1Q0FBTjtBQUFBO0FBQUE7QUFBQTtBQUFBLG1CQUE2QjtBQUFBLGVBQTlGO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBQXFHO0FBQUEsYUFBeFU7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUE4VTtBQUFBLFdBSnhXO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFLQTtBQUFBLE1BQ0EsdUJBQUMsU0FBSSxXQUFVLHlCQUF3QjtBQUFBLCtCQUFDLFVBQUssNkJBQU47QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUFtQjtBQUFBLFFBQU8sdUJBQUMsVUFBSyx5Q0FBTjtBQUFBO0FBQUE7QUFBQTtBQUFBLGVBQStCO0FBQUEsV0FBaEc7QUFBQTtBQUFBO0FBQUE7QUFBQSxhQUF1RztBQUFBLFNBUnpHO0FBQUE7QUFBQTtBQUFBO0FBQUEsV0FTQTtBQUFBLElBQ0EsdUJBQUMsZ0JBQVcsd0ZBQVo7QUFBQTtBQUFBO0FBQUE7QUFBQSxXQUFvRjtBQUFBLE9BWHRGO0FBQUE7QUFBQTtBQUFBO0FBQUEsU0FZQTtBQUVKO0FBQUNHLEtBbEJlSjtBQUFjLElBQUFJO0FBQUEsYUFBQUEsSUFBQSIsIm5hbWVzIjpbInByZXZpZXdDb3B5IiwiYXNzaXN0YW50IiwibGFiZWwiLCJ0aXRsZSIsImRlc2NyaXB0aW9uIiwicmVjb21tZW5kZXIiLCJhbmFseXplciIsIkNvbmNlcHRQcmV2aWV3Iiwia2luZCIsIm51bWJlciIsImNvcHkiLCJfYyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJDb25jZXB0UHJldmlldy50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBQb3J0Zm9saW9Qcm9qZWN0IH0gZnJvbSAnLi4vY29udGVudCdcblxudHlwZSBQcmV2aWV3S2luZCA9IE5vbk51bGxhYmxlPFBvcnRmb2xpb1Byb2plY3RbJ3ByZXZpZXcnXT5cblxuY29uc3QgcHJldmlld0NvcHk6IFJlY29yZDxQcmV2aWV3S2luZCwgeyBsYWJlbDogc3RyaW5nOyB0aXRsZTogc3RyaW5nOyBkZXNjcmlwdGlvbjogc3RyaW5nIH0+ID0ge1xuICBhc3Npc3RhbnQ6IHsgbGFiZWw6ICdLTk9XTEVER0UgU1lTVEVNJywgdGl0bGU6ICdPbmUgcGxhY2UgZm9yIHVzZWZ1bCBhbnN3ZXJzLicsIGRlc2NyaXB0aW9uOiAnRG9jdW1lbnRzIGJlY29tZSBzZWFyY2hhYmxlIGNvbnRleHQgZm9yIGEgY29uZmlndXJhYmxlIGFzc2lzdGFudC4nIH0sXG4gIHJlY29tbWVuZGVyOiB7IGxhYmVsOiAnUkVDT01NRU5EQVRJT04gU1lTVEVNJywgdGl0bGU6ICdTdGFydCB3aXRoIHdoYXQgeW91IG5lZWQuJywgZGVzY3JpcHRpb246ICdBIG5hdHVyYWwtbGFuZ3VhZ2UgcmVxdWVzdCBndWlkZXMgYSBkZXZpY2Ugc2hvcnRsaXN0LicgfSxcbiAgYW5hbHl6ZXI6IHsgbGFiZWw6ICdERVZFTE9QRVIgVE9PTCcsIHRpdGxlOiAnTWFrZSB0aGUgd29yayB2aXNpYmxlLicsIGRlc2NyaXB0aW9uOiAnUmVwb3NpdG9yeSBldmlkZW5jZSBiZWNvbWVzIGEgY2xlYXJlciBwb3J0Zm9saW8gdmlldy4nIH0sXG59XG5cbmV4cG9ydCBmdW5jdGlvbiBDb25jZXB0UHJldmlldyh7IGtpbmQsIG51bWJlciB9OiB7IGtpbmQ6IFByZXZpZXdLaW5kOyBudW1iZXI6IHN0cmluZyB9KSB7XG4gIGNvbnN0IGNvcHkgPSBwcmV2aWV3Q29weVtraW5kXVxuXG4gIHJldHVybiAoXG4gICAgPGZpZ3VyZSBjbGFzc05hbWU9e2Bjb25jZXB0LXdyYXAgY29uY2VwdC0ke2tpbmR9YH0+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImNvbmNlcHQtd2luZG93XCIgcm9sZT1cImltZ1wiIGFyaWEtbGFiZWw9e2Ake2NvcHkudGl0bGV9IENvbmNlcHR1YWwgaWxsdXN0cmF0aW9uLCBub3QgYSBwcm9kdWN0IHNjcmVlbnNob3QuYH0+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC12aXN1YWwtdG9wXCI+PHNwYW4+e2NvcHkubGFiZWx9PC9zcGFuPjxzcGFuPkZJRy4ge251bWJlcn08L3NwYW4+PC9kaXY+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC12aXN1YWwtbWFpblwiPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC12aXN1YWwtY29weVwiPjxwPntjb3B5LnRpdGxlfTwvcD48c3Bhbj57Y29weS5kZXNjcmlwdGlvbn08L3NwYW4+PC9kaXY+XG4gICAgICAgICAge2tpbmQgPT09ICdhc3Npc3RhbnQnICYmIDxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC1kaWFncmFtIGNvbmNlcHQtYXNzaXN0YW50LWRpYWdyYW1cIiBhcmlhLWhpZGRlbj1cInRydWVcIj48ZGl2PjxzbWFsbD4wMSAvIFNPVVJDRTwvc21hbGw+PHN0cm9uZz5Lbm93bGVkZ2U8L3N0cm9uZz48c3Bhbj5HdWlkZXMgwrcgbm90ZXMgwrcgZG9jdW1lbnRzPC9zcGFuPjwvZGl2PjxpPuKGkjwvaT48ZGl2PjxzbWFsbD4wMiAvIFJFVFJJRVZBTDwvc21hbGw+PHN0cm9uZz5SZWxldmFudCBjb250ZXh0PC9zdHJvbmc+PHNwYW4+R3JvdW5kZWQgaW5mb3JtYXRpb248L3NwYW4+PC9kaXY+PGk+4oaSPC9pPjxkaXY+PHNtYWxsPjAzIC8gUkVTUE9OU0U8L3NtYWxsPjxzdHJvbmc+VXNlZnVsIGFuc3dlcjwvc3Ryb25nPjxzcGFuPkZvciB0aGUgcmlnaHQgcXVlc3Rpb248L3NwYW4+PC9kaXY+PC9kaXY+fVxuICAgICAgICAgIHtraW5kID09PSAncmVjb21tZW5kZXInICYmIDxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC1kaWFncmFtIGNvbmNlcHQtcmVjb21tZW5kZXItZGlhZ3JhbVwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPjxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC1xdWVyeVwiPjxzbWFsbD5XSEFUIFlPVSBORUVEPC9zbWFsbD48c3Ryb25nPuKAnEEgbGFwdG9wIGZvciBjb2RpbmcsIHN0dWR5LCBhbmQgdHJhdmVsLuKAnTwvc3Ryb25nPjwvZGl2PjxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC1tYXRjaFwiPjxzbWFsbD5DT05TSURFUjwvc21hbGw+PHNwYW4+QnVkZ2V0PC9zcGFuPjxzcGFuPlVzYWdlPC9zcGFuPjxzcGFuPlBvcnRhYmlsaXR5PC9zcGFuPjwvZGl2PjxkaXYgY2xhc3NOYW1lPVwiY29uY2VwdC1yZXN1bHRcIj48c21hbGw+TUFUQ0hFRCBPUFRJT05TPC9zbWFsbD48c3Ryb25nPkNvbXBhcmUgZGV2aWNlcyBieSBmaXQ8L3N0cm9uZz48L2Rpdj48L2Rpdj59XG4gICAgICAgICAge2tpbmQgPT09ICdhbmFseXplcicgJiYgPGRpdiBjbGFzc05hbWU9XCJjb25jZXB0LWRpYWdyYW0gY29uY2VwdC1hbmFseXplci1kaWFncmFtXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI+PGRpdj48c21hbGw+R0lUSFVCIFBST0ZJTEU8L3NtYWxsPjxzdHJvbmc+UmVwb3NpdG9yaWVzPC9zdHJvbmc+PHNwYW4+Q29kZSDCtyBsYW5ndWFnZXMgwrcgYWN0aXZpdHk8L3NwYW4+PC9kaXY+PGRpdiBjbGFzc05hbWU9XCJjb25jZXB0LWFuYWx5c2lzLWxpbmVcIiAvPjxkaXY+PHNtYWxsPkFOQUxZU0lTPC9zbWFsbD48c3Ryb25nPkV2aWRlbmNlLWxpbmtlZCB2aWV3PC9zdHJvbmc+PHNwYW4+SW5zaWdodHMgcmVxdWlyZSByZXZpZXc8L3NwYW4+PC9kaXY+PC9kaXY+fVxuICAgICAgICA8L2Rpdj5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJjb25jZXB0LXZpc3VhbC1ib3R0b21cIj48c3Bhbj5DT05DRVBUIFNUVURZPC9zcGFuPjxzcGFuPk5PVCBBIFZFUklGSUVEIFNDUkVFTlNIT1Q8L3NwYW4+PC9kaXY+XG4gICAgICA8L2Rpdj5cbiAgICAgIDxmaWdjYXB0aW9uPkNvbmNlcHR1YWwgaWxsdXN0cmF0aW9uIMK3IFNhbXBsZSBjb250ZW50IMK3IE5vdCBhbiBhcHBsaWNhdGlvbiBzY3JlZW5zaG90PC9maWdjYXB0aW9uPlxuICAgIDwvZmlndXJlPlxuICApXG59XG4iXSwiZmlsZSI6IkQ6L0FJICBBZ2VudC9TYW1hckJhbC1wb3J0Zm9saW8vc3JjL2NvbXBvbmVudHMvQ29uY2VwdFByZXZpZXcudHN4In0=

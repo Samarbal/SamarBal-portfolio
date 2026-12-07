@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F6F3" />
+    <script>
+      try {
+        const theme = localStorage.getItem('samar-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101014' : '#F8F6F3';
+      } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="description" content="Samar Balousha — Intelligent Systems & AI Engineer building AI applications, RAG assistants, and connected workflows." />
+    <title>Samar Balousha | Intelligent Systems & AI Engineer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width:800px;margin:48px auto;padding:0 24px;font-family:Arial,sans-serif;line-height:1.6">
+        <h1>Samar Balousha — Intelligent Systems &amp; AI Engineer</h1>
+        <p>Building intelligent applications that solve real problems.</p>
+        <h2>Expertise</h2>
+        <ul><li>AI Applications &amp; Intelligent Systems</li><li>RAG Assistants &amp; Knowledge-Based Solutions</li><li>Backend &amp; API Development</li><li>AI Automation &amp; Workflow Integration</li></ul>
+        <h2>Selected work</h2>
+        <ul><li><a href="https://github.com/Samarbal/AI-Assistant-Builder">AI Assistant Builder</a></li><li><a href="https://github.com/Samarbal/smart-product-recommender-site">Smart Product Recommender</a></li><li><a href="https://github.com/Samarbal/github-portfolio-analyzer">GitHub Portfolio Analyzer</a></li><li><a href="https://github.com/Samarbal/TRENDY">TRENDY AI — Backend Engineering</a></li></ul>
+        <p><a href="https://www.linkedin.com/in/samar-balousha-58750a258/">Contact Samar on LinkedIn</a></p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
