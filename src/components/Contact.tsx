@@ -1,15 +1,17 @@
 import { contactCopy, profile, profileLinks } from '../content'
-import { siteConfig, usableEmail, usableLink } from '../site-config'
-import { ArrowIcon } from './Icons'
+import { siteConfig, usableEmail, usableLink, usablePhone, whatsAppUrl } from '../site-config'
+import { ArrowIcon, WhatsAppIcon } from './Icons'
 
 export function Contact() {
   const email = usableEmail(siteConfig.email)
+  const phone = usablePhone(siteConfig.phone)
   const upwork = usableLink(siteConfig.upworkUrl)
   const cv = usableLink(siteConfig.cvUrl)
   const links: { label: string; href: string; external?: boolean; download?: boolean }[] = [
     { label: 'LinkedIn', href: profileLinks.linkedIn, external: true },
     { label: 'GitHub', href: profileLinks.github, external: true },
   ]
+  if (phone) links.unshift({ label: 'Phone', href: `tel:${phone}` })
   if (email) links.unshift({ label: 'Email', href: `mailto:${email}` })
   if (upwork) links.push({ label: 'Upwork', href: upwork, external: true })
   if (cv) links.push({ label: 'Download CV', href: cv, download: cv.startsWith('/') })
@@ -41,6 +43,14 @@ export function Contact() {
                   </a>
                 </li>
               ))}
+              {phone ? (
+                <li>
+                  <a className="icon-link" href={whatsAppUrl(phone)} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon />
+                    <span className="sr-only">WhatsApp (opens in a new tab)</span>
+                  </a>
+                </li>
+              ) : null}
             </ul>
             <div className="footer-bar">
               <p>

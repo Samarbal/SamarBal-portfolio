@@ -58,7 +58,7 @@ export const profile = {
 
 export const profileLinks = {
   github: 'https://github.com/Samarbal',
-  linkedIn: 'https://www.linkedin.com/in/samar-balousha-58750a258/',
+  linkedIn: 'https://www.linkedin.com/in/samar-balousha',
 } as const
 
 export const navigation = [
@@ -272,6 +272,7 @@ export const community: CommunityBadge[] = [
   {
     id: 'ieeextreme',
     title: 'IEEEXtreme',
+    period: 'October 2026',
     detail: 'Competitor',
   },
   {

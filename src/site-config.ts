@@ -7,6 +7,8 @@
  *
  * email                  Public professional address. Powers the
  *                        "Start a Conversation" mailto button and the Email link.
+ * phone                  Contact-section phone link, E.164, for example "+972597054114".
+ *                        Also enables the WhatsApp icon (wa.me) in Contact only.
  * upworkUrl              Full Upwork profile URL (https://…).
  * cvUrl                  CV file. Root-relative path or absolute URL,
  *                        for example "/samar-balousha-cv.pdf".
@@ -15,8 +17,9 @@
  * graduationVisuals      Grad-CAM / heatmap image paths or URLs.
  */
 export const siteConfig = {
-  email: '',
-  upworkUrl: '',
+  email: '2004samr@gmail.com',
+  phone: '+972597054114',
+  upworkUrl: 'https://www.upwork.com/freelancers/~011609050eeb7a5ded',
   cvUrl: '',
   graduationRepository: '',
   graduationDemo: '',
@@ -27,6 +30,17 @@ export function usableEmail(value: string) {
   const email = value.trim()
   if (!email || /\s/.test(email) || !email.includes('@')) return ''
   return email.replace(/^mailto:/i, '')
+}
+
+/** E.164 phone number. Empty string means the phone and WhatsApp links stay hidden. */
+export function usablePhone(value: string) {
+  const phone = value.trim()
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) return ''
+  return phone
+}
+
+export function whatsAppUrl(phone: string) {
+  return `https://wa.me/${phone.replace(/\D/g, '')}`
 }
 
 /** Accepts http(s) URLs and root-relative paths. Anything else is treated as unset. */

@@ -486,6 +486,7 @@ a { text-decoration: none; }
 .contact-links { margin-top: 1.25rem; }
 .contact-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); }
 .contact-links a:hover { color: var(--link-hover); }
+.contact-links a.icon-link { display: grid; }
 .footer-bar {
   display: flex;
   justify-content: space-between;
