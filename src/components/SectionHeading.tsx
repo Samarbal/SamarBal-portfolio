@@ -1,17 +1,28 @@
-interface SectionHeadingProps {
-  number: string
-  eyebrow: string
-  title: string
-  description?: string
-  id: string
-}
+import type { ReactNode } from 'react'
 
-export function SectionHeading({ number, eyebrow, title, description, id }: SectionHeadingProps) {
+export function SectionHeading({
+  index,
+  label,
+  titleId,
+  lede,
+  compact = false,
+  children,
+}: {
+  index: string
+  label: string
+  titleId: string
+  lede?: string
+  compact?: boolean
+  children: ReactNode
+}) {
   return (
-    <div className="section-heading">
-      <p className="section-eyebrow"><span>{number}</span> / {eyebrow}</p>
-      <h2 id={id}>{title}</h2>
-      {description && <p className="section-description">{description}</p>}
-    </div>
+    <header className={compact ? 'section-heading is-compact' : 'section-heading'}>
+      <p className="kicker">
+        <span className="kicker-index">{index}</span>
+        {label}
+      </p>
+      <h2 id={titleId}>{children}</h2>
+      {lede ? <p className="lede">{lede}</p> : null}
+    </header>
   )
 }

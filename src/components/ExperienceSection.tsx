@@ -1,14 +1,30 @@
-import { professionalExperience, specializedTraining } from '../content'
-import { TimelineRow } from './TimelineRow'
+import { experience } from '../content'
+import { SectionHeading } from './SectionHeading'
 
 export function ExperienceSection() {
-  return <section className="m3-section experience-section" id="experience" aria-labelledby="experience-title">
-    <div className="container">
-      <p className="m3-eyebrow">03 / EXPERIENCE & PROFESSIONAL DEVELOPMENT</p>
-      <h2 className="m3-section-title" id="experience-title">Learning through <span>building.</span></h2>
-      <div className="timeline-list">{professionalExperience.map(entry => <TimelineRow key={entry.id} entry={entry} kind="PROFESSIONAL EXPERIENCE" />)}</div>
-      <h3 className="m3-subheading">SPECIALIZED TRAINING</h3>
-      <div className="timeline-list">{specializedTraining.map(entry => <TimelineRow key={entry.id} entry={entry} kind="TRAINING PROGRAM" />)}</div>
-    </div>
-  </section>
+  return (
+    <section className="section" id="experience" aria-labelledby="experience-title">
+      <div className="container">
+        <SectionHeading index="04" label="Experience" titleId="experience-title">
+          Learning through <span className="gradient-text">building.</span>
+        </SectionHeading>
+        <ol className="timeline">
+          {experience.map((entry) => (
+            <li className="timeline-item" key={entry.id}>
+              <span className="timeline-mark" aria-hidden="true" />
+              <div>
+                <h3>{entry.role}</h3>
+                <p className="kicker timeline-meta">
+                  {entry.organization}
+                  <span aria-hidden="true"> · </span>
+                  <span>{entry.period}</span>
+                </p>
+                <p className="impact">{entry.impact}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
 }

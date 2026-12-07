@@ -1,10 +1,90 @@
-import { siteContent } from '../content'
+import { useState } from 'react'
+import { about, education, focusAreas, profile, profileLinks, type WorkArea } from '../content'
+import { GitHubIcon, LinkedInIcon, MailIcon, UpworkIcon } from './Icons'
+import { SectionHeading } from './SectionHeading'
+import { siteConfig, usableEmail, usableLink } from '../site-config'
 
-export function About() {
-  return <section className="m3-section about-v2" id="about" aria-labelledby="about-title">
-    <div className="container">
-      <p className="m3-eyebrow">05 / ABOUT SAMAR</p>
-      <div className="m3-split"><figure className="about-portrait"><img src={siteContent.portrait.src} alt={siteContent.portrait.alt} width="681" height="681" loading="lazy" decoding="async" /></figure><div className="about-bio"><h2 id="about-title">Curious by nature.<br />An engineer by approach.</h2><p className="about-lead">I’m Samar Balousha, an {siteContent.title} focused on applied AI and software development.</p><p>My work sits at the intersection of machine learning, intelligent applications, and backend engineering. I enjoy breaking complex problems into manageable parts and building useful systems.</p><p>Through technical projects, internships, and collaborative work, I’ve gained practical experience with AI applications, data, APIs, and software reliability.</p></div></div>
-    </div>
-  </section>
+export function About({ onSelectArea }: { onSelectArea: (area: WorkArea) => void }) {
+  const [photoOk, setPhotoOk] = useState(true)
+  const email = usableEmail(siteConfig.email)
+  const upwork = usableLink(siteConfig.upworkUrl)
+
+  function showArea(area: WorkArea) {
+    onSelectArea(area)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('projects')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <section className="section" id="about" aria-labelledby="about-title">
+      <div className="container about-layout">
+        <figure className="portrait-frame">
+          {photoOk ? (
+            <img
+              src={profile.portrait.src}
+              alt={profile.portrait.alt}
+              width="800"
+              height="1067"
+              loading="lazy"
+              decoding="async"
+              onError={() => setPhotoOk(false)}
+            />
+          ) : (
+            <div className="portrait-fallback" role="img" aria-label={profile.portrait.alt}>
+              {profile.initials}
+            </div>
+          )}
+        </figure>
+        <div>
+          <SectionHeading index="02" label="About" titleId="about-title" compact>
+            {about.lead}
+          </SectionHeading>
+          <p className="bio-support">{about.support}</p>
+          <div className="focus-row">
+            {focusAreas.map((item) => (
+              <button key={item.area} type="button" className="focus-chip" onClick={() => showArea(item.area)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <dl className="degree">
+            <div>
+              <dt>University</dt>
+              <dd>{education.institution}</dd>
+            </div>
+            <div>
+              <dt>Degree</dt>
+              <dd>{education.degree}</dd>
+            </div>
+            <div>
+              <dt>Expected graduation</dt>
+              <dd>{education.graduation}</dd>
+            </div>
+          </dl>
+          <div className="icon-row">
+            <a className="icon-link" href={profileLinks.github} target="_blank" rel="noopener noreferrer">
+              <GitHubIcon />
+              <span className="sr-only">GitHub (opens in a new tab)</span>
+            </a>
+            <a className="icon-link" href={profileLinks.linkedIn} target="_blank" rel="noopener noreferrer">
+              <LinkedInIcon />
+              <span className="sr-only">LinkedIn (opens in a new tab)</span>
+            </a>
+            {upwork ? (
+              <a className="icon-link" href={upwork} target="_blank" rel="noopener noreferrer">
+                <UpworkIcon />
+                <span className="sr-only">Upwork (opens in a new tab)</span>
+              </a>
+            ) : null}
+            {email ? (
+              <a className="icon-link" href={`mailto:${email}`}>
+                <MailIcon />
+                <span className="sr-only">Email</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
