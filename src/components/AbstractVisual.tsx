@@ -14,20 +14,20 @@ function FieldGraphic({ prefix }: { prefix: string }) {
     <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id={glowA} cx="72%" cy="38%" r="58%">
-          <stop offset="0%" stopColor="#f43f8a" stopOpacity="0.9" />
-          <stop offset="55%" stopColor="#c026d3" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#c026d3" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--visual-glow-a)" stopOpacity="0.95" />
+          <stop offset="55%" stopColor="var(--visual-glow-a)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--visual-glow-a)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={glowB} cx="28%" cy="78%" r="52%">
-          <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--visual-glow-b)" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="var(--visual-glow-b)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={line} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fb7185" />
-          <stop offset="100%" stopColor="#ddd6fe" />
+          <stop offset="0%" stopColor="var(--visual-line-start)" />
+          <stop offset="100%" stopColor="var(--visual-line-end)" />
         </linearGradient>
       </defs>
-      <rect width="640" height="440" fill="#0c1228" />
+      <rect width="640" height="440" fill="var(--visual-bg)" />
       <rect width="640" height="440" fill={`url(#${glowA})`} />
       <rect width="640" height="440" fill={`url(#${glowB})`} />
       <g fill="none" stroke={`url(#${line})`} strokeWidth="1.25">
@@ -37,7 +37,7 @@ function FieldGraphic({ prefix }: { prefix: string }) {
         <ellipse cx="400" cy="214" rx="210" ry="128" opacity="0.45" />
         <ellipse cx="400" cy="214" rx="290" ry="176" opacity="0.28" />
       </g>
-      <g fill="#fff">
+      <g fill="var(--visual-node)">
         <circle cx="400" cy="214" r="4.5" />
         <circle cx="468" cy="188" r="2.4" opacity="0.8" />
         <circle cx="338" cy="248" r="2" opacity="0.6" />
@@ -55,20 +55,20 @@ function WaveGraphic({ prefix }: { prefix: string }) {
     <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id={glowA} cx="70%" cy="30%" r="60%">
-          <stop offset="0%" stopColor="#e879f9" stopOpacity="0.75" />
-          <stop offset="100%" stopColor="#e879f9" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--visual-glow-a)" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="var(--visual-glow-a)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={glowB} cx="20%" cy="80%" r="55%">
-          <stop offset="0%" stopColor="#818cf8" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#818cf8" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--visual-glow-b)" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="var(--visual-glow-b)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={line} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#fb7185" />
-          <stop offset="50%" stopColor="#e879f9" />
-          <stop offset="100%" stopColor="#c4b5fd" />
+          <stop offset="0%" stopColor="var(--visual-line-start)" />
+          <stop offset="50%" stopColor="var(--visual-line-mid)" />
+          <stop offset="100%" stopColor="var(--visual-line-end)" />
         </linearGradient>
       </defs>
-      <rect width="640" height="520" fill="#0c1228" />
+      <rect width="640" height="520" fill="var(--visual-bg)" />
       <rect width="640" height="520" fill={`url(#${glowA})`} />
       <rect width="640" height="520" fill={`url(#${glowB})`} />
       <g fill="none" stroke={`url(#${line})`} strokeLinecap="round">
@@ -77,7 +77,7 @@ function WaveGraphic({ prefix }: { prefix: string }) {
         <path d="M-20 380 C 110 320, 200 440, 320 366 S 520 260, 660 330" strokeWidth="1.1" opacity="0.5" />
         <path d="M40 150 C 140 110, 200 190, 300 150 S 460 80, 600 140" strokeWidth="1.2" opacity="0.55" />
       </g>
-      <g fill="#fff">
+      <g fill="var(--visual-node)">
         <circle cx="300" cy="150" r="3.5" />
         <circle cx="470" cy="214" r="2.5" opacity="0.75" />
         <circle cx="180" cy="318" r="2" opacity="0.55" />

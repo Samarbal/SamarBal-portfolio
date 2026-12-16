@@ -8,7 +8,7 @@ export function ThemeToggle() {
   function toggleTheme() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#07091A' : '#F7F4F8')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#1A1014' : '#F6EFE6')
     try {
       localStorage.setItem('samar-theme', next)
     } catch {

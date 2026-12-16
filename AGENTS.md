@@ -60,25 +60,28 @@ Avoid:
 
 ## 4. Design Tokens
 
+Approved personal brand palette. Balance the page at about 60% warm ivory and soft beige, 30% deep plum and berry plum, and 10% bright berry. Do not introduce lime green or royal blue.
+
 ### Light Theme (Default)
 
-- Background: `#F8F6F3`
-- Surface: `#FFFFFF`
-- Primary text: `#242027`
-- Primary Burgundy: `#823E56`
-- Soft Sage: `#A8BFA0`
-- Steel Blue: `#6B8BA4`
-- Accent Gold: `#D9B56F`
+- Background: `#F6EFE6` (Warm Ivory)
+- Surface: `#FFF9F4`
+- Neutral surface: `#E6D3BF` (Soft Beige)
+- Primary text: `#2B2326` (Charcoal)
+- Primary: `#4A1C2C` (Deep Plum)
+- Secondary: `#7A2E4A` (Berry Plum)
+- Accent: `#B83A6B` (Bright Berry — CTAs, focus, hover)
 
 ### Dark Theme
 
-- Background: `#101014`
-- Surface: `#242027`
-- Primary text: `#F4F0EB`
-- Burgundy accent: `#B56C87`
-- Sage: `#A8BFA0`
-- Steel Blue: `#91ADC4`
-- Gold: `#D9B56F`
+- Background: `#1A1014`
+- Surface: `#2A1820`
+- Primary text: `#F6EFE6`
+- Body text: `#E6D3BF`
+- Primary: `#4A1C2C` (Deep Plum)
+- Secondary: `#7A2E4A` (Berry Plum)
+- Accent: `#B83A6B` (Bright Berry)
+- Accent text on dark: `#E7A0BE`
 
 Use semantic design tokens rather than hardcoded colors throughout components.
 

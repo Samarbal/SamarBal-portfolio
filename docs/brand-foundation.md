@@ -16,15 +16,16 @@ Status: PROPOSED — human review required before implementation.
 Both services must be described as capabilities, not claims of prior paid client delivery. Service 2 requires a dedicated demonstrator to substantiate it.
 
 ## Design direction
-Dark editorial; strong hierarchy; restrained gradient as signature accent; precise spacing; accessible contrast and keyboard interactions. No imitation of other portfolio layouts.
+Warm ivory editorial with deep plum structure and bright berry accents. Light theme is the default. The dark theme uses the same hues on a plum-charcoal ground. Strong hierarchy, precise spacing, accessible contrast, and keyboard interactions. No imitation of other portfolio layouts.
 
-### Candidate palette — VERIFY AGAINST ORIGINAL BRAND SOURCE
-- Midnight: #121521
-- Slate: #38476B
-- Crimson: #B6192E
-- Peach: #FFB9A8
-These are approximations inferred from supplied screenshots. The earlier screenshot may also show #FFCF1A; do not add it without user confirmation.
-Use off-white #F7F8FB for main text and muted #C6CDDB for secondary text, pending contrast validation. Avoid low-contrast peach on light backgrounds. Gradient: Midnight -> Slate -> Crimson -> Peach; use sparingly, never as all-body background.
+### Approved palette
+- Deep Plum: #4A1C2C (primary)
+- Berry Plum: #7A2E4A (secondary)
+- Bright Berry: #B83A6B (accent: CTAs, highlights, focus, hover)
+- Soft Beige: #E6D3BF (neutral surfaces, dividers, soft cards)
+- Warm Ivory: #F6EFE6 (primary light background)
+- Charcoal: #2B2326 (primary text on light surfaces)
+Balance: about 60% warm ivory and soft beige, 30% deep plum and berry plum, 10% bright berry. No lime green. No royal blue.
 
 ## Typography
 Inter or Manrope for display/body; JetBrains Mono only for small technical labels. Load responsibly, system fallbacks. No excessive font weights.
