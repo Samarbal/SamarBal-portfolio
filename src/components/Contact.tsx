@@ -7,9 +7,10 @@ export function Contact() {
   const phone = usablePhone(siteConfig.phone)
   const upwork = usableLink(siteConfig.upworkUrl)
   const cv = usableLink(siteConfig.cvUrl)
-  const links: { label: string; href: string; external?: boolean; download?: boolean }[] = [
+  const links: { label: string; href: string; external?: boolean; download?: boolean; ariaLabel?: string }[] = [
     { label: 'LinkedIn', href: profileLinks.linkedIn, external: true },
     { label: 'GitHub', href: profileLinks.github, external: true },
+    { label: 'Instagram', href: profileLinks.instagram, external: true, ariaLabel: 'Instagram (opens in a new tab)' },
   ]
   if (phone) links.unshift({ label: 'Phone', href: `tel:${phone}` })
   if (email) links.unshift({ label: 'Email', href: `mailto:${email}` })
@@ -37,7 +38,7 @@ export function Contact() {
             <ul className="contact-links">
               {links.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...(link.download ? { download: true } : {})}>
+                  <a href={link.href} {...(link.ariaLabel ? { 'aria-label': link.ariaLabel } : {})} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...(link.download ? { download: true } : {})}>
                     {link.label}
                     {link.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                   </a>
