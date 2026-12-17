@@ -50,7 +50,7 @@ export const profile = {
   name: 'Samar Balousha',
   title: 'Intelligent Systems & AI Engineer',
   initials: 'SB',
-  portrait: { src: '/images/samar-portrait.jpg', alt: 'Portrait of Samar Balousha' },
+  portrait: { src: '/images/samar-avatar.png', alt: 'Portrait of Samar Balousha' },
   introduction:
     "I'm Samar Balousha, an AI engineer focused on turning complex ideas into practical applications — from knowledge-based assistants and RAG systems to backend services and intelligent automation.",
   footerNote: 'Intelligent systems, built with care.',

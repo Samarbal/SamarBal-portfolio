@@ -39,7 +39,7 @@
   --visual-line-end: #b83a6b;
   --visual-node: #f6efe6;
   --frame-border: linear-gradient(145deg, rgba(184, 58, 107, 0.95), rgba(74, 28, 44, 0.72));
-  --portrait-border: linear-gradient(160deg, #b83a6b, #4a1c2c 58%, rgba(230, 211, 191, 0.95));
+  --portrait-shadow: 0 16px 34px rgba(74, 28, 44, 0.16);
   --card-border: linear-gradient(140deg, rgba(184, 58, 107, 0.85), rgba(74, 28, 44, 0.5));
   --badge-border: linear-gradient(160deg, rgba(184, 58, 107, 0.55), rgba(230, 211, 191, 0.95));
   --contact-frame: linear-gradient(135deg, rgba(184, 58, 107, 0.75), rgba(74, 28, 44, 0.4) 46%, rgba(230, 211, 191, 0.95));
@@ -93,7 +93,7 @@
   --visual-line-end: #f0b4cc;
   --visual-node: #f6efe6;
   --frame-border: linear-gradient(145deg, rgba(231, 160, 190, 0.85), rgba(184, 58, 107, 0.45));
-  --portrait-border: linear-gradient(160deg, #e7a0be, #b83a6b 55%, rgba(230, 211, 191, 0.35));
+  --portrait-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
   --card-border: linear-gradient(140deg, rgba(231, 160, 190, 0.7), rgba(184, 58, 107, 0.4));
   --badge-border: linear-gradient(160deg, rgba(231, 160, 190, 0.55), rgba(230, 211, 191, 0.28));
   --contact-frame: linear-gradient(135deg, rgba(231, 160, 190, 0.7), rgba(184, 58, 107, 0.35) 50%, rgba(230, 211, 191, 0.22));
@@ -384,16 +384,24 @@ a { text-decoration: none; }
 }
 .portrait-frame {
   position: relative;
-  aspect-ratio: 3 / 4;
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  justify-self: center;
   overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 24px;
-  background:
-    linear-gradient(var(--panel), var(--panel)) padding-box,
-    var(--portrait-border) border-box;
-  box-shadow: var(--shadow);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: var(--portrait-shadow);
 }
-.portrait-frame img, .portrait-fallback { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: cover; object-position: center top; border-radius: 23px; }
+.portrait-frame img, .portrait-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
 .portrait-fallback {
   display: grid;
   place-items: center;
@@ -678,7 +686,6 @@ a { text-decoration: none; }
   .hero { grid-template-columns: 1fr; min-height: 0; align-items: start; }
   .hero .signal-visual { aspect-ratio: 4 / 3; max-width: 560px; }
   .about-layout, .featured { grid-template-columns: 1fr; }
-  .portrait-frame { width: min(100%, 340px); justify-self: center; }
   .featured .signal-visual { order: -1; }
   .work-grid { grid-template-columns: 1fr 1fr; }
   .work-grid > :last-child:nth-child(3n + 1),
