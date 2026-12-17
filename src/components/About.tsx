@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { about, education, focusAreas, profile, profileLinks, type WorkArea } from '../content'
-import { GitHubIcon, LinkedInIcon, MailIcon, UpworkIcon } from './Icons'
+import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, UpworkIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
 import { siteConfig, usableEmail, usableLink } from '../site-config'
 
@@ -69,6 +69,10 @@ export function About({ onSelectArea }: { onSelectArea: (area: WorkArea) => void
             <a className="icon-link" href={profileLinks.linkedIn} target="_blank" rel="noopener noreferrer">
               <LinkedInIcon />
               <span className="sr-only">LinkedIn (opens in a new tab)</span>
+            </a>
+            <a className="icon-link" href={profileLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+              <InstagramIcon />
+              <span className="sr-only">Instagram (opens in a new tab)</span>
             </a>
             {upwork ? (
               <a className="icon-link" href={upwork} target="_blank" rel="noopener noreferrer">

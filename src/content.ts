@@ -59,6 +59,7 @@ export const profile = {
 export const profileLinks = {
   github: 'https://github.com/Samarbal',
   linkedIn: 'https://www.linkedin.com/in/samar-balousha',
+  instagram: 'https://www.instagram.com/samar_balousha/',
 } as const
 
 export const navigation = [
