@@ -20,7 +20,7 @@ export function Contact() {
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
-        <div className="contact-frame">
+        <div className="contact-frame" data-reveal="">
           <div className="contact-panel">
             <p className="kicker">Contact</p>
             <h2 id="contact-title">

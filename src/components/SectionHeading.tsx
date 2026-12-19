@@ -16,7 +16,7 @@ export function SectionHeading({
   children: ReactNode
 }) {
   return (
-    <header className={compact ? 'section-heading is-compact' : 'section-heading'}>
+    <header className={compact ? 'section-heading is-compact' : 'section-heading'} data-reveal="">
       <p className="kicker">
         <span className="kicker-index">{index}</span>
         {label}

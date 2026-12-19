@@ -2,6 +2,7 @@ import { profile } from '../content'
 import { siteConfig, usableLink } from '../site-config'
 import { AbstractVisual } from './AbstractVisual'
 import { ArrowIcon } from './Icons'
+import { RoleRotator } from './RoleRotator'
 
 export function Hero() {
   const cv = usableLink(siteConfig.cvUrl)
@@ -17,6 +18,7 @@ export function Hero() {
           <br />
           <span className="gradient-text">the Code.</span>
         </h1>
+        <RoleRotator />
         <p className="hero-intro">{profile.introduction}</p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#projects">
@@ -30,7 +32,9 @@ export function Hero() {
           ) : null}
         </div>
       </div>
-      <AbstractVisual variant="waves" prefix="hero" />
+      <div className="hero-visual">
+        <AbstractVisual variant="waves" prefix="hero" />
+      </div>
     </section>
   )
 }

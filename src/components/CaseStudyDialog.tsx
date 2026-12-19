@@ -1,11 +1,37 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CaseStudy } from '../content'
+import { prefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { CloseIcon } from './Icons'
+
+const CLOSE_MS = 220
 
 export function CaseStudyDialog({ study, onClose }: { study: CaseStudy; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const onCloseRef = useRef(onClose)
+  const closingRef = useRef(false)
+  const closeTimer = useRef(0)
+  const [closing, setClosing] = useState(false)
   onCloseRef.current = onClose
+
+  function finishClose() {
+    const dialog = ref.current
+    if (dialog?.open) dialog.close()
+    onCloseRef.current()
+  }
+
+  function requestClose() {
+    if (closingRef.current) return
+    if (prefersReducedMotion()) {
+      finishClose()
+      return
+    }
+    closingRef.current = true
+    setClosing(true)
+    closeTimer.current = window.setTimeout(finishClose, CLOSE_MS)
+  }
+
+  const requestCloseRef = useRef(requestClose)
+  requestCloseRef.current = requestClose
 
   useEffect(() => {
     const dialog = ref.current
@@ -13,11 +39,12 @@ export function CaseStudyDialog({ study, onClose }: { study: CaseStudy; onClose:
     if (!dialog.open) dialog.showModal()
     const onCancel = (event: Event) => {
       event.preventDefault()
-      onCloseRef.current()
+      requestCloseRef.current()
     }
     dialog.addEventListener('cancel', onCancel)
     return () => {
       dialog.removeEventListener('cancel', onCancel)
+      window.clearTimeout(closeTimer.current)
       if (dialog.open) dialog.close()
     }
   }, [])
@@ -27,13 +54,13 @@ export function CaseStudyDialog({ study, onClose }: { study: CaseStudy; onClose:
   return (
     <dialog
       ref={ref}
-      className="case-study"
+      className={closing ? 'case-study is-closing' : 'case-study'}
       aria-labelledby={titleId}
       onClick={(event) => {
-        if (event.target === ref.current) onClose()
+        if (event.target === ref.current) requestClose()
       }}
     >
-      <button type="button" className="case-close" onClick={onClose} aria-label="Close case study">
+      <button type="button" className="case-close" onClick={requestClose} aria-label="Close case study">
         <CloseIcon />
       </button>
       <p className="kicker">

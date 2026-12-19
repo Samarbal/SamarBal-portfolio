@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { about, education, focusAreas, profile, profileLinks, type WorkArea } from '../content'
 import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, UpworkIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
@@ -18,24 +18,27 @@ export function About({ onSelectArea }: { onSelectArea: (area: WorkArea) => void
   return (
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="container about-layout">
-        <figure className="portrait-frame">
-          {photoOk ? (
-            <img
-              src={profile.portrait.src}
-              alt={profile.portrait.alt}
-              width="1080"
-              height="1080"
-              loading="lazy"
-              decoding="async"
-              onError={() => setPhotoOk(false)}
-            />
-          ) : (
-            <div className="portrait-fallback" role="img" aria-label={profile.portrait.alt}>
-              {profile.initials}
-            </div>
-          )}
-        </figure>
-        <div>
+        <div className="portrait-orbit" data-reveal="">
+          <span className="portrait-glow" aria-hidden="true" />
+          <figure className="portrait-frame">
+            {photoOk ? (
+              <img
+                src={profile.portrait.src}
+                alt={profile.portrait.alt}
+                width="1080"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                onError={() => setPhotoOk(false)}
+              />
+            ) : (
+              <div className="portrait-fallback" role="img" aria-label={profile.portrait.alt}>
+                {profile.initials}
+              </div>
+            )}
+          </figure>
+        </div>
+        <div data-reveal="" style={{ '--reveal-delay': '90ms' } as CSSProperties}>
           <SectionHeading index="02" label="About" titleId="about-title" compact>
             {about.lead}
           </SectionHeading>
