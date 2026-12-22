@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { community } from '../content'
 import { SectionHeading } from './SectionHeading'
 
@@ -9,8 +10,13 @@ export function CommunitySection() {
           Engineering is a <span className="gradient-text">team effort.</span>
         </SectionHeading>
         <ul className="badge-grid">
-          {community.map((item) => (
-            <li className="badge" key={item.id}>
+          {community.map((item, index) => (
+            <li
+              className="badge"
+              key={item.id}
+              data-reveal=""
+              style={{ '--reveal-delay': `${index * 70}ms` } as CSSProperties}
+            >
               <h3>{item.title}</h3>
               {item.organization ? <p className="badge-org">{item.organization}</p> : null}
               {item.detail ? <p>{item.detail}</p> : null}

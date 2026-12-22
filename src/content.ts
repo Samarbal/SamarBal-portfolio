@@ -56,6 +56,8 @@ export const profile = {
   footerNote: 'Intelligent systems, built with care.',
 } as const
 
+export const rotatingRoles = ['AI Engineer', 'Automation Builder', 'Data Analyst'] as const
+
 export const profileLinks = {
   github: 'https://github.com/Samarbal',
   linkedIn: 'https://www.linkedin.com/in/samar-balousha',
@@ -262,6 +264,21 @@ export const experience: ExperienceItem[] = [
   },
 ]
 
+/** Tools already named in project and experience copy. Used by the stack marquee. */
+export const techStack = [
+  'FastAPI',
+  'React',
+  'TypeScript',
+  'PostgreSQL',
+  'Supabase Auth',
+  'RAG',
+  'GitHub REST API',
+  'OpenWeather',
+  'Google Apps Script',
+  'Google Sheets',
+  'n8n',
+] as const
+
 export const community: CommunityBadge[] = [
   {
     id: 'gdg',
@@ -297,3 +314,10 @@ export const community: CommunityBadge[] = [
     detail: 'First Place',
   },
 ]
+
+/** Counts derived from the listed work, experience, and community entries above. */
+export const highlights = [
+  { id: 'works', value: 1 + projects.length + explorations.length, label: 'Listed works' },
+  { id: 'roles', value: experience.length, label: 'Experience roles' },
+  { id: 'community', value: community.length, label: 'Community highlights' },
+] as const

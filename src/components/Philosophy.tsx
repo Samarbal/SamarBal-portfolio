@@ -3,7 +3,7 @@ import { philosophy, profile } from '../content'
 export function Philosophy() {
   return (
     <section className="section philosophy" id="philosophy" aria-labelledby="philosophy-title">
-      <div className="container">
+      <div className="container" data-reveal="">
         <p className="kicker">
           <span className="kicker-index">06</span>
           Philosophy
